@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SK Foods — Smash // The Sear</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preload" as="image" href="/img/hero.webp" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="logo">SK FOODS<small>GRIDDLE-FORGED</small></a>
+      <nav>
+        <a href="#line">01. Line-Up</a><a href="#build">02. Build</a
+        ><a href="#overview">03. Overview</a><a href="#sear">04. Sear</a
+        ><a href="#craft">05. Craft</a><a href="#cut">06. The Cut</a
+        ><a href="#story">07. Story</a>
+      </nav>
+      <div>
+        <button id="bag">BAG <b>0</b></button
+        ><button id="toggle">MENU ☰</button>
+      </div>
+    </header>
+    <main id="top">
+      <div id="track">
+        <div class="stage">
+          <video
+            muted
+            playsinline
+            preload="auto"
+            src="/img/griddle.mp4"
+          ></video>
+          <div id="cover"></div>
+          <div id="shade"></div>
+          <div class="frame">
+            <div class="rec">
+              <em>● REC</em> &nbsp; <span id="clock">00:00:00:00</span>
+            </div>
+            <div id="dots">●<br />○<br />○<br />○<br />○</div>
+            <div class="ticks"></div>
+            <div class="slide">
+              <small>GRIDDLE-FORGED // CUT NO.01</small>
+              <h1>SMASH<br /><b>//</b> THE SEAR</h1>
+              <small>FRESH-GROUND &nbsp; SMASHED &nbsp; SEARED</small>
+            </div>
+            <div class="slide" hidden>
+              <small>THE CUT // SMASH NO.01</small>
+              <h2>Specifications<br /><b>// 02.</b> The Cut</h2>
+              <small>Grill temp</small>
+              <h2><b id="temp"></b></h2>
+              <small>80 / 20 &nbsp; · &nbsp; FRESH-GROUND BEEF</small>
+            </div>
+            <div class="slide" hidden>
+              <small>THE SMASH //</small>
+              <h2><b>03.</b> THE<br />SMASH</h2>
+              <p>
+                One patty, pressed thin. A crisp, caramelized edge and melted
+                cheese.
+              </p>
+              <small>SEAR REACTION</small><b>MAILLARD</b>
+            </div>
+            <div class="slide" hidden>
+              <small>OFF THE GRIDDLE</small>
+              <h2><b>04.</b> THE<br />LIFT</h2>
+              <small>GRILL TEMP</small>
+              <h2><b>230°C</b></h2>
+            </div>
+          </div>
+          <div class="hud">
+            <span id="label">● 01 · OVERVIEW</span
+            ><span
+              >ISO 800 &nbsp; WB 5000K &nbsp; / &nbsp; FRAME
+              <span id="num">000</span></span
+            ><a href="#line">↓ SCROLL TO MENU</a>
+          </div>
+          <div class="ruler"><i></i></div>
+        </div>
+      </div>
+      <section id="line">
+        <small>The menu // Select your smash</small>
+        <h2><b>// 01.</b> The Line-Up</h2>
+        <div id="cards" class="grid">Loading menu…</div>
+      </section>
+      <section id="build">
+        <small>Interactive // Custom build</small>
+        <h2><b>// 02.</b> Build your smash</h2>
+        <div class="split">
+          <div>
+            <small>Step 1 · Choose size</small>
+            <div id="sizes" class="grid"></div>
+            <small>Step 2 · Add toppings</small>
+            <div id="extras"></div>
+          </div>
+          <article id="preview"></article>
+        </div>
+      </section>
+      <section id="overview" class="split">
+        <div>
+          <small>03 // Overview · The smash sear</small>
+          <h1>SMASH<br /><b>SEAR</b></h1>
+          <p>
+            A 120g ball of fresh-ground beef, smashed thin on a 230°C flat-top
+            in eight seconds. One patty. Maximum crust.
+          </p>
+          <div class="grid">
+            <small>Patty weight<br />120 G</small
+            ><small>Smash time<br />8 SEC</small
+            ><small>Grill temp<br />230°C</small>
+          </div>
+        </div>
+        <img src="/img/2.webp" alt="The Smash" />
+      </section>
+      <div id="sear">
+        <div class="stage">
+          <small>Process // Flat-top grill sear</small>
+          <h2><b>// 04.</b> The sear</h2>
+          <h1 id="heat"></h1>
+          <div id="meter"></div>
+          <h1>The<br />beef<br />waits</h1>
+          <small>Scroll to turn up the heat ↓</small>
+        </div>
+      </div>
+      <section id="craft" class="split">
+        <img src="/img/1.webp" alt="Double smash" />
+        <div>
+          <small>05 // The craft</small>
+          <h2>Two patties.<br /><b>Twice the edge.</b></h2>
+          <p>
+            We press each patty separately so both get a lacy crust. The cheese
+            goes on while the second side sizzles, then we stack them straight
+            from the steel.
+          </p>
+          <a href="#build">BUILD YOUR SMASH ↗</a>
+        </div>
+      </section>
+      <section id="cut" class="split">
+        <div>
+          <small>06 // Specifications</small>
+          <h2>The <b>cut</b></h2>
+          <p>
+            80% lean beef for a firm bite. 20% fat to baste the edges as they
+            crisp. A toasted brioche bun catches the juices.
+          </p>
+          <small>Fresh-ground · 120 g per patty</small>
+        </div>
+        <img src="/img/hero.webp" alt="Ground beef above the griddle" />
+      </section>
+      <section id="story">
+        <small>07 // Our story</small>
+        <h1>SK <b>Foods</b></h1>
+        <p>
+          Our menu started with a question. How much crunch can you get out of
+          one ball of beef? The answer became The Smash. Then came The Smoke and
+          The Double. The next one is yours.
+        </p>
+        <a href="#line">BACK TO THE LINE-UP ↑</a>
+      </section>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2>Your <b>order</b></h2>
+      <div id="rows"></div>
+      <form>
+        <small>Delivery · Cash on delivery</small
+        ><input
+          required
+          name="name"
+          placeholder="Full name"
+          minlength="2"
+          maxlength="80"
+        /><input
+          required
+          type="tel"
+          name="phone"
+          placeholder="Phone number"
+          maxlength="22"
+        /><textarea
+          name="address"
+          placeholder="Full delivery address"
+          required
+          minlength="8"
+          maxlength="300"
+        ></textarea
+        ><button class="gold" id="submit">Place order</button>
+      </form>
+      <p id="msg" role="status"></p>
+    </dialog>
+  </body>
+</html>

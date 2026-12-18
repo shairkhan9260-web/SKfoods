@@ -1,0 +1,42 @@
+{
+  "burgers": [
+    [
+      "The Smoke",
+      13,
+      "Thick-cut smoked beef bacon, melted American and toasted brioche. A little smoke in every bite.",
+      ["Smoked bacon", "Toasted brioche", "Melted American"]
+    ],
+    [
+      "The Double",
+      16,
+      "Two smashed patties, two crisp edges. House pickles and smash sauce on a bun that can barely hold it together.",
+      ["Double stack", "Melted American", "Smash sauce"]
+    ],
+    [
+      "The Smash",
+      10,
+      "Our original. Crisp-edged beef, melted cheese, shredded greens and a swipe of house sauce.",
+      ["Single smash", "Shredded onion", "House sauce"]
+    ]
+  ],
+  "sizes": [
+    ["Single smash", 12],
+    ["Double smash", 16],
+    ["Triple smash", 20]
+  ],
+  "extras": [
+    ["Smash sauce", 1],
+    ["Smoked bacon", 3],
+    ["Smashed onion", 2],
+    ["Extra American", 2],
+    ["House pickles", 0],
+    ["Fried egg", 3]
+  ],
+  "statuses": [
+    "Received",
+    "Preparing",
+    "Out for delivery",
+    "Delivered",
+    "Cancelled"
+  ]
+}
