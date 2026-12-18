@@ -28,3 +28,10 @@ To try without MongoDB, run `npm.cmd run demo`. Demo orders are written to demo-
 - Assets include footage and small ingredient thumbnails derived from your supplied recording, newly generated food photos and Chakra Petch (see FONT-LICENSE.txt). Confirm rights to the recorded material before public use. Some footage contains original lettering and a pointer.
 - Sample menu, descriptions and story should be reviewed before accepting orders. Checkout records cash-on-delivery orders. There is no online payment, courier dispatch, email or SMS integration.
 - Local use defaults to 127.0.0.1. Before public deployment configure HOST as needed, HTTPS, request throttling, private admin access, backups and a privacy/retention policy. Keep customer information and keys private.
+
+## Vercel
+
+1. In Vercel, import the GitHub repository and set **Root Directory** to `SK-Foods`.
+2. Keep the Framework Preset as **Other**. `vercel.json` serves `public/` as the site and routes `/api/*` through the Node.js function.
+3. Add `MONGODB_URI` and a long random `ADMIN_KEY` under **Project Settings → Environment Variables** for Production. Add Preview too if you want preview deployments to save orders.
+4. Redeploy after setting the variables. The `.env` file is for local use and is not uploaded.

@@ -3,11 +3,11 @@ const http = require("node:http"),
   path = require("node:path"),
   crypto = require("node:crypto");
 const menu = require("./menu.json");
-process.chdir(__dirname);
-if (fs.existsSync(".env")) process.loadEnvFile(".env");
+if (fs.existsSync(path.join(__dirname, ".env")))
+  process.loadEnvFile(path.join(__dirname, ".env"));
 const demo = process.argv.includes("--demo");
 const key = process.env.ADMIN_KEY || crypto.randomBytes(18).toString("hex");
-let orders, client;
+let orders, client, storagePromise;
 function check(ok, msg = "Invalid order", status = 400) {
   if (!ok) throw Object.assign(new Error(msg), { status });
 }
@@ -68,7 +68,7 @@ function staticFile(req, res, url) {
     "Missing file",
     404,
   );
-  const f = path.join("public", url);
+  const f = path.join(__dirname, "public", url);
   check(fs.existsSync(f), "Missing file", 404);
   const size = fs.statSync(f).size;
   const type = {
@@ -95,7 +95,7 @@ function staticFile(req, res, url) {
   });
   fs.createReadStream(f, { start, end }).pipe(res);
 }
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   const send = (data, status = 200) => {
     res.writeHead(status, {
       "Content-Type": "application/json",
@@ -135,6 +135,7 @@ const server = http.createServer(async (req, res) => {
         status: menu.statuses[0],
         created: new Date(),
       };
+      await ensureStorage();
       let saved;
       if (demo) {
         saved = orders.get(order._id) || order;
@@ -154,6 +155,7 @@ const server = http.createServer(async (req, res) => {
         "Invalid kitchen key",
         401,
       );
+      await ensureStorage();
       if (method === "GET")
         return send(
           demo
@@ -181,37 +183,52 @@ const server = http.createServer(async (req, res) => {
       e.status || 503,
     );
   }
-});
+}
+const server = http.createServer(handler);
+async function ensureStorage() {
+  if (demo) {
+    if (!orders)
+      orders = new Map(
+        fs.existsSync(path.join(__dirname, "demo-orders.json"))
+          ? JSON.parse(fs.readFileSync(path.join(__dirname, "demo-orders.json")))
+          : [],
+      );
+    return;
+  }
+  if (orders) return;
+  if (!storagePromise)
+    storagePromise = (async () => {
+      const uri = process.env.MONGODB_URI || process.env.MONGO_URL;
+      check(uri, "Storage unavailable. Please retry.", 503);
+      const { MongoClient } = require("mongodb");
+      client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
+      await client.connect();
+      orders = client
+        .db(
+          process.env.DB_NAME ||
+            (/\/[^/?]+(?:\?|$)/.test(uri.split("://")[1].split("?")[0])
+              ? undefined
+              : "skfoods"),
+        )
+        .collection("orders");
+      await orders.createIndex({ created: -1 });
+    })();
+  try {
+    await storagePromise;
+  } catch (e) {
+    storagePromise = undefined;
+    throw e;
+  }
+}
 function persist() {
-  fs.writeFileSync("demo-orders.tmp", JSON.stringify([...orders]));
-  fs.renameSync("demo-orders.tmp", "demo-orders.json");
+  fs.writeFileSync(path.join(__dirname, "demo-orders.tmp"), JSON.stringify([...orders]));
+  fs.renameSync(
+    path.join(__dirname, "demo-orders.tmp"),
+    path.join(__dirname, "demo-orders.json"),
+  );
 }
 async function start() {
-  if (demo)
-    orders = new Map(
-      fs.existsSync("demo-orders.json")
-        ? JSON.parse(fs.readFileSync("demo-orders.json"))
-        : [],
-    );
-  else {
-    const uri = process.env.MONGODB_URI || process.env.MONGO_URL;
-    if (!uri) {
-      console.error("Set MONGODB_URI in .env or use npm run demo");
-      process.exit(1);
-    }
-    const { MongoClient } = require("mongodb");
-    client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
-    await client.connect();
-    orders = client
-      .db(
-        process.env.DB_NAME ||
-          (/\/[^/?]+(?:\?|$)/.test(uri.split("://")[1].split("?")[0])
-            ? undefined
-            : "skfoods"),
-      )
-      .collection("orders");
-    await orders.createIndex({ created: -1 });
-  }
+  await ensureStorage();
   server.listen(
     Number(process.env.PORT || 3000),
     process.env.HOST || "127.0.0.1",
@@ -233,4 +250,5 @@ if (require.main === module)
     );
     process.exit(1);
   });
-module.exports = { price };
+module.exports = handler;
+module.exports.price = price;
